@@ -1,0 +1,1565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>StudyZone - Student Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        :root {
+            --primary: #00d9ff;
+            --secondary: #ff006e;
+            --accent: #ffbe0b;
+            --dark: #0a0e27;
+            --darker: #050814;
+            --card: #121835;
+            --text: #e8ecf8;
+            --text-dim: #8892b0;
+            --success: #00ff88;
+            --warning: #ffaa00;
+            --danger: #ff3366;
+            --gradient-cyber: linear-gradient(135deg, #00d9ff 0%, #ff006e 50%, #ffbe0b 100%);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--darker);
+            color: var(--text);
+            overflow-x: hidden;
+            min-height: 100vh;
+            padding-bottom: 80px;
+        }
+
+        .bg-effects {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .grid-overlay {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                repeating-linear-gradient(0deg, transparent, transparent 100px, rgba(0, 217, 255, 0.03) 100px, rgba(0, 217, 255, 0.03) 101px),
+                repeating-linear-gradient(90deg, transparent, transparent 100px, rgba(0, 217, 255, 0.03) 100px, rgba(0, 217, 255, 0.03) 101px);
+            animation: gridScroll 20s linear infinite;
+        }
+
+        @keyframes gridScroll {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(100px, 100px); }
+        }
+
+        .app-container {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 768px;
+            margin: 0 auto;
+            padding: 0;
+            min-height: 100vh;
+        }
+
+        /* Auth Screen */
+        .auth-screen {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .auth-card {
+            background: rgba(18, 24, 53, 0.95);
+            border: 2px solid rgba(0, 217, 255, 0.3);
+            border-radius: 20px;
+            padding: 40px 30px;
+            max-width: 400px;
+            width: 100%;
+            backdrop-filter: blur(20px);
+            box-shadow: 0 20px 60px rgba(0, 217, 255, 0.3);
+            animation: slideUp 0.8s ease;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .logo h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.5rem;
+            background: var(--gradient-cyber);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 8px;
+            letter-spacing: 2px;
+        }
+
+        .logo p {
+            color: var(--text-dim);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .auth-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+        .auth-tab {
+            flex: 1;
+            padding: 12px;
+            background: transparent;
+            border: 2px solid rgba(0, 217, 255, 0.3);
+            border-radius: 10px;
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .auth-tab.active {
+            background: var(--primary);
+            color: var(--darker);
+            border-color: var(--primary);
+            box-shadow: 0 0 20px rgba(0, 217, 255, 0.5);
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--text-dim);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px 14px;
+            background: rgba(10, 14, 39, 0.8);
+            border: 2px solid rgba(0, 217, 255, 0.2);
+            border-radius: 10px;
+            color: var(--text);
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 15px rgba(0, 217, 255, 0.2);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .btn-primary {
+            width: 100%;
+            padding: 14px;
+            background: var(--gradient-cyber);
+            border: none;
+            border-radius: 10px;
+            color: var(--darker);
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            box-shadow: 0 5px 15px rgba(0, 217, 255, 0.3);
+        }
+
+        .btn-primary:active {
+            transform: scale(0.98);
+        }
+
+        .btn-secondary {
+            background: rgba(0, 217, 255, 0.1);
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        /* Main App */
+        .app-header {
+            background: rgba(18, 24, 53, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 2px solid rgba(0, 217, 255, 0.2);
+            padding: 20px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .app-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.5rem;
+            background: var(--gradient-cyber);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--gradient-cyber);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--darker);
+        }
+
+        .content-area {
+            padding: 20px;
+        }
+
+        .section {
+            margin-bottom: 30px;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .section-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.2rem;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .card {
+            background: rgba(18, 24, 53, 0.8);
+            border: 2px solid rgba(0, 217, 255, 0.2);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 15px;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s;
+        }
+
+        .card:active {
+            transform: scale(0.98);
+            border-color: var(--primary);
+        }
+
+        .seat-card {
+            cursor: pointer;
+        }
+
+        .seat-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .seat-number {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.8rem;
+            color: var(--primary);
+        }
+
+        .locker-badge {
+            background: rgba(255, 190, 11, 0.2);
+            border: 2px solid var(--accent);
+            color: var(--accent);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .slot-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .slot-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px;
+            background: rgba(0, 217, 255, 0.05);
+            border-radius: 8px;
+            border-left: 3px solid var(--success);
+        }
+
+        .slot-name {
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: var(--text);
+        }
+
+        .slot-time {
+            font-size: 0.75rem;
+            color: var(--text-dim);
+        }
+
+        .booking-card {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .booking-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+
+        .booking-status {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .status-pending {
+            background: rgba(255, 170, 0, 0.2);
+            color: var(--warning);
+            border: 2px solid var(--warning);
+        }
+
+        .status-approved {
+            background: rgba(0, 255, 136, 0.2);
+            color: var(--success);
+            border: 2px solid var(--success);
+        }
+
+        .booking-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+
+        .info-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .info-label {
+            font-size: 0.7rem;
+            color: var(--text-dim);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 4px;
+        }
+
+        .info-value {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1rem;
+            color: var(--primary);
+        }
+
+        .days-left {
+            background: rgba(0, 217, 255, 0.1);
+            border: 2px solid var(--primary);
+            border-radius: 10px;
+            padding: 12px;
+            text-align: center;
+            margin: 15px 0;
+        }
+
+        .days-left-number {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2rem;
+            color: var(--primary);
+            display: block;
+        }
+
+        .days-left-label {
+            font-size: 0.75rem;
+            color: var(--text-dim);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .seatmates-section {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid rgba(0, 217, 255, 0.2);
+        }
+
+        .seatmates-title {
+            font-size: 0.8rem;
+            color: var(--text-dim);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+
+        .seatmate-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 12px;
+            background: rgba(0, 217, 255, 0.05);
+            border-radius: 8px;
+            margin-bottom: 6px;
+        }
+
+        .seatmate-name {
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+
+        .seatmate-slot {
+            font-size: 0.75rem;
+            color: var(--text-dim);
+        }
+
+        .btn-renew {
+            width: 100%;
+            padding: 12px;
+            background: rgba(0, 255, 136, 0.1);
+            border: 2px solid var(--success);
+            border-radius: 10px;
+            color: var(--success);
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-renew:active {
+            background: var(--success);
+            color: var(--darker);
+        }
+
+        /* Bottom Navigation */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(18, 24, 53, 0.95);
+            backdrop-filter: blur(20px);
+            border-top: 2px solid rgba(0, 217, 255, 0.2);
+            padding: 10px 0;
+            display: flex;
+            justify-content: space-around;
+            z-index: 100;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            padding: 8px 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            color: var(--text-dim);
+        }
+
+        .nav-item.active {
+            color: var(--primary);
+        }
+
+        .nav-icon {
+            width: 24px;
+            height: 24px;
+        }
+
+        .nav-label {
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background: var(--card);
+            border: 2px solid rgba(0, 217, 255, 0.3);
+            border-radius: 20px;
+            padding: 30px;
+            max-width: 500px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: slideUp 0.4s ease;
+        }
+
+        .close-modal {
+            float: right;
+            font-size: 1.5rem;
+            color: var(--text-dim);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .close-modal:hover {
+            color: var(--danger);
+        }
+
+        .modal-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.3rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        .file-upload {
+            border: 2px dashed rgba(0, 217, 255, 0.3);
+            border-radius: 10px;
+            padding: 30px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin: 15px 0;
+        }
+
+        .file-upload:hover {
+            border-color: var(--primary);
+            background: rgba(0, 217, 255, 0.05);
+        }
+
+        .upload-icon {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .upload-text {
+            color: var(--text-dim);
+            font-size: 0.85rem;
+        }
+
+        .image-preview {
+            max-width: 100%;
+            border-radius: 10px;
+            margin: 15px 0;
+            border: 2px solid rgba(0, 217, 255, 0.3);
+        }
+
+        .price-display {
+            background: rgba(0, 217, 255, 0.1);
+            border: 2px solid var(--primary);
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            margin: 15px 0;
+        }
+
+        .price-label {
+            font-size: 0.8rem;
+            color: var(--text-dim);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        .price-amount {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.5rem;
+            color: var(--primary);
+        }
+
+        /* Loading & Toast */
+        .loading-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .loading-overlay.active {
+            display: flex;
+        }
+
+        .loader {
+            width: 50px;
+            height: 50px;
+            border: 4px solid rgba(0, 217, 255, 0.3);
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .toast {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: var(--card);
+            border: 2px solid var(--success);
+            border-radius: 10px;
+            padding: 15px 20px;
+            color: var(--success);
+            font-weight: 600;
+            z-index: 3000;
+            animation: slideInRight 0.3s ease;
+            box-shadow: 0 5px 20px rgba(0, 217, 255, 0.3);
+        }
+
+        @keyframes slideInRight {
+            from {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        .toast.error {
+            border-color: var(--danger);
+            color: var(--danger);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--text-dim);
+        }
+
+        .empty-icon {
+            font-size: 4rem;
+            margin-bottom: 15px;
+            opacity: 0.3;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* Responsive */
+        @media (max-width: 480px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .booking-info {
+                grid-template-columns: 1fr;
+            }
+
+            .logo h1 {
+                font-size: 2rem;
+            }
+
+            .modal-content {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-effects">
+        <div class="grid-overlay"></div>
+    </div>
+
+    <div class="app-container">
+        <!-- Auth Screen -->
+        <div id="authScreen" class="auth-screen">
+            <div class="auth-card">
+                <div class="logo">
+                    <h1>STUDYZONE</h1>
+                    <p>Student Portal</p>
+                </div>
+
+                <div class="auth-tabs">
+                    <button class="auth-tab active" onclick="switchAuthTab('login')">LOGIN</button>
+                    <button class="auth-tab" onclick="switchAuthTab('signup')">SIGNUP</button>
+                </div>
+
+                <!-- Login Form -->
+                <div id="loginForm">
+                    <div class="form-group">
+                        <label>Username</label>
+                        <input type="text" id="loginUsername" placeholder="Enter username">
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" id="loginPassword" placeholder="Enter password">
+                    </div>
+                    <button class="btn-primary" onclick="login()">LOGIN</button>
+                </div>
+
+                <!-- Signup Form -->
+                <div id="signupForm" class="hidden">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>First Name</label>
+                            <input type="text" id="signupFirstName" placeholder="First name">
+                        </div>
+                        <div class="form-group">
+                            <label>Last Name</label>
+                            <input type="text" id="signupLastName" placeholder="Last name">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Display Name</label>
+                        <input type="text" id="signupDisplayName" placeholder="How you want to be shown">
+                    </div>
+                    <div class="form-group">
+                        <label>Username</label>
+                        <input type="text" id="signupUsername" placeholder="Choose username">
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" id="signupPassword" placeholder="Create password">
+                    </div>
+                    <button class="btn-primary" onclick="signup()">CREATE ACCOUNT</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main App -->
+        <div id="mainApp" class="hidden">
+            <!-- Header -->
+            <div class="app-header">
+                <div class="header-content">
+                    <div class="app-title">STUDYZONE</div>
+                    <div class="user-info">
+                        <div class="user-avatar" id="userAvatar">S</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Content Area -->
+            <div class="content-area">
+                <!-- Available Seats Section -->
+                <div id="seatsSection" class="section hidden">
+                    <div class="section-header">
+                        <h2 class="section-title">Available Seats</h2>
+                    </div>
+                    <div id="seatsGrid"></div>
+                </div>
+
+                <!-- My Bookings Section -->
+                <div id="bookingsSection" class="section hidden">
+                    <div class="section-header">
+                        <h2 class="section-title">My Bookings</h2>
+                    </div>
+                    <div id="bookingsGrid"></div>
+                </div>
+
+                <!-- Info Section -->
+                <div id="infoSection" class="section">
+                    <div class="card">
+                        <h3 style="color: var(--primary); margin-bottom: 15px;">About StudyZone</h3>
+                        <p style="color: var(--text-dim); line-height: 1.6; margin-bottom: 15px;">
+                            StudyZone provides premium library seat booking services. Book your preferred seat and time slot for an optimal study experience.
+                        </p>
+                        <div style="margin-top: 20px;">
+                            <h4 style="color: var(--accent); margin-bottom: 10px;">Available Slots:</h4>
+                            <ul style="color: var(--text-dim); line-height: 2;">
+                                <li>Morning: 9am - 3pm (6 hours)</li>
+                                <li>Evening: 3pm - 9pm (6 hours)</li>
+                                <li>Full Day: 24 hours</li>
+                            </ul>
+                        </div>
+                        <button class="btn-secondary" onclick="logout()" style="margin-top: 20px;">
+                            LOGOUT
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Navigation -->
+            <div class="bottom-nav">
+                <div class="nav-item" onclick="switchSection('seats')">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="18" height="18" rx="2"/>
+                        <path d="M3 9h18M9 21V9"/>
+                    </svg>
+                    <span class="nav-label">Seats</span>
+                </div>
+                <div class="nav-item" onclick="switchSection('bookings')">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"/>
+                        <polyline points="17 21 17 13 7 13 7 21"/>
+                        <polyline points="7 3 7 8 15 8"/>
+                    </svg>
+                    <span class="nav-label">Bookings</span>
+                </div>
+                <div class="nav-item active" onclick="switchSection('info')">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"/>
+                        <line x1="12" y1="16" x2="12" y2="12"/>
+                        <line x1="12" y1="8" x2="12.01" y2="8"/>
+                    </svg>
+                    <span class="nav-label">Info</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Booking Modal -->
+    <div id="bookingModal" class="modal">
+        <div class="modal-content">
+            <div class="close-modal" onclick="closeModal()">✕</div>
+            <h2 class="modal-title">Book Seat</h2>
+            
+            <div id="seatModalInfo"></div>
+
+            <div class="form-group">
+                <label>Select Slot</label>
+                <select id="slotSelect" onchange="calculatePrice()">
+                    <option value="">Choose slot...</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Locker Required?</label>
+                <select id="lockerSelect" onchange="calculatePrice()">
+                    <option value="false">No Locker</option>
+                    <option value="true">With Locker</option>
+                </select>
+            </div>
+
+            <div id="priceDisplay" class="price-display hidden">
+                <div class="price-label">Total Amount</div>
+                <div class="price-amount">₹<span id="priceAmount">0</span></div>
+            </div>
+
+            <div class="form-group">
+                <label>Payment Screenshot</label>
+                <input type="file" id="paymentScreenshot" accept="image/*" onchange="previewImage(this)" style="display: none;">
+                <div class="file-upload" onclick="document.getElementById('paymentScreenshot').click()">
+                    <div class="upload-icon">📷</div>
+                    <div class="upload-text">Click to upload payment screenshot</div>
+                </div>
+                <img id="imagePreview" class="image-preview hidden" />
+            </div>
+
+            <button class="btn-primary" id="confirmBookingBtn" onclick="confirmBooking()" disabled>CONFIRM BOOKING</button>
+        </div>
+    </div>
+
+    <!-- Renew Modal -->
+    <div id="renewModal" class="modal">
+        <div class="modal-content">
+            <div class="close-modal" onclick="closeRenewModal()">✕</div>
+            <h2 class="modal-title">Renew Booking</h2>
+            
+            <div id="renewModalInfo"></div>
+
+            <div class="price-display">
+                <div class="price-label">Renewal Amount</div>
+                <div class="price-amount">₹<span id="renewPriceAmount">0</span></div>
+            </div>
+
+            <div class="form-group">
+                <label>Payment Screenshot</label>
+                <input type="file" id="renewPaymentScreenshot" accept="image/*" onchange="previewRenewImage(this)" style="display: none;">
+                <div class="file-upload" onclick="document.getElementById('renewPaymentScreenshot').click()">
+                    <div class="upload-icon">📷</div>
+                    <div class="upload-text">Click to upload payment screenshot</div>
+                </div>
+                <img id="renewImagePreview" class="image-preview hidden" />
+            </div>
+
+            <button class="btn-primary" onclick="confirmRenewal()">CONFIRM RENEWAL</button>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay">
+        <div class="loader"></div>
+    </div>
+
+    <script>
+        const API_BASE = 'http://103.194.228.253:7089/api';
+        let currentUser = null;
+        let selectedSeat = null;
+        let selectedBooking = null;
+
+        // Auth functions
+        function switchAuthTab(tab) {
+            const loginForm = document.getElementById('loginForm');
+            const signupForm = document.getElementById('signupForm');
+            const tabs = document.querySelectorAll('.auth-tab');
+
+            if (tab === 'login') {
+                loginForm.classList.remove('hidden');
+                signupForm.classList.add('hidden');
+                tabs[0].classList.add('active');
+                tabs[1].classList.remove('active');
+            } else {
+                loginForm.classList.add('hidden');
+                signupForm.classList.remove('hidden');
+                tabs[0].classList.remove('active');
+                tabs[1].classList.add('active');
+            }
+        }
+
+        async function login() {
+            const username = document.getElementById('loginUsername').value;
+            const password = document.getElementById('loginPassword').value;
+
+            if (!username || !password) {
+                showToast('Please fill all fields', 'error');
+                return;
+            }
+
+            showLoading();
+            try {
+                const response = await fetch(`${API_BASE}/student/login`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username, password })
+                });
+
+                const data = await response.json();
+                hideLoading();
+
+                if (data.success) {
+                    currentUser = {
+                        user_id: data.user_id,
+                        display_name: data.display_name,
+                        token: data.token
+                    };
+                    localStorage.setItem('student_session', JSON.stringify(currentUser));
+                    showToast('Login successful!');
+                    loadApp();
+                } else {
+                    showToast(data.message || 'Login failed', 'error');
+                }
+            } catch (error) {
+                hideLoading();
+                showToast('Connection error', 'error');
+            }
+        }
+
+        async function signup() {
+            const firstName = document.getElementById('signupFirstName').value;
+            const lastName = document.getElementById('signupLastName').value;
+            const displayName = document.getElementById('signupDisplayName').value;
+            const username = document.getElementById('signupUsername').value;
+            const password = document.getElementById('signupPassword').value;
+
+            if (!firstName || !lastName || !displayName || !username || !password) {
+                showToast('Please fill all fields', 'error');
+                return;
+            }
+
+            showLoading();
+            try {
+                const response = await fetch(`${API_BASE}/student/register`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        first_name: firstName,
+                        last_name: lastName,
+                        display_name: displayName,
+                        username,
+                        password
+                    })
+                });
+
+                const data = await response.json();
+                hideLoading();
+
+                if (data.success) {
+                    showToast('Account created! Please login');
+                    switchAuthTab('login');
+                } else {
+                    showToast(data.message || 'Signup failed', 'error');
+                }
+            } catch (error) {
+                hideLoading();
+                showToast('Connection error', 'error');
+            }
+        }
+
+        function loadApp() {
+            console.log('loadApp called');
+            document.getElementById('authScreen').classList.add('hidden');
+            document.getElementById('mainApp').classList.remove('hidden');
+            
+            const initials = currentUser.display_name.split(' ').map(n => n[0]).join('').toUpperCase();
+            document.getElementById('userAvatar').textContent = initials;
+
+            // Show info section by default
+            document.getElementById('seatsSection').classList.add('hidden');
+            document.getElementById('bookingsSection').classList.add('hidden');
+            document.getElementById('infoSection').classList.remove('hidden');
+            document.querySelectorAll('.nav-item')[2].classList.add('active');
+        }
+
+        function switchSection(section) {
+            console.log('switchSection called with:', section);
+            
+            // Hide all sections
+            document.getElementById('seatsSection').classList.add('hidden');
+            document.getElementById('bookingsSection').classList.add('hidden');
+            document.getElementById('infoSection').classList.add('hidden');
+
+            // Update nav items
+            document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+
+            // Show selected section
+            if (section === 'seats') {
+                console.log('Showing seats section');
+                document.getElementById('seatsSection').classList.remove('hidden');
+                document.querySelectorAll('.nav-item')[0].classList.add('active');
+                loadAvailableSeats();
+            } else if (section === 'bookings') {
+                console.log('Showing bookings section');
+                document.getElementById('bookingsSection').classList.remove('hidden');
+                document.querySelectorAll('.nav-item')[1].classList.add('active');
+                loadMyBookings();
+            } else if (section === 'info') {
+                console.log('Showing info section');
+                document.getElementById('infoSection').classList.remove('hidden');
+                document.querySelectorAll('.nav-item')[2].classList.add('active');
+            }
+        }
+
+        async function loadAvailableSeats() {
+            console.log('=== loadAvailableSeats START ===');
+            console.log('Current user:', currentUser);
+            
+            if (!currentUser || !currentUser.token) {
+                console.error('No current user or token!');
+                showToast('Session error - please login again', 'error');
+                logout();
+                return;
+            }
+            
+            console.log('API Base:', API_BASE);
+            console.log('Token:', currentUser.token.substring(0, 20) + '...');
+            
+            const grid = document.getElementById('seatsGrid');
+            if (!grid) {
+                console.error('seatsGrid element not found!');
+                alert('Error: seatsGrid element not found!');
+                return;
+            }
+            
+            console.log('seatsGrid element found');
+            
+            // Show loading message immediately in grid
+            grid.innerHTML = `
+                <div class="card" style="text-align: center; padding: 40px;">
+                    <div style="font-size: 2rem; margin-bottom: 15px;">⏳</div>
+                    <div style="color: var(--primary); font-weight: 600;">Loading available seats...</div>
+                </div>
+            `;
+            
+            showLoading();
+            
+            try {
+                const url = `${API_BASE}/student/available-slots`;
+                console.log('Fetching from URL:', url);
+                
+                const response = await fetch(url, {
+                    method: 'GET',
+                    headers: {
+                        'Authorization': `Bearer ${currentUser.token}`,
+                        'Content-Type': 'application/json'
+                    }
+                });
+
+                console.log('Response received');
+                console.log('Response status:', response.status);
+                console.log('Response ok:', response.ok);
+                
+                if (!response.ok) {
+                    const errorText = await response.text();
+                    console.error('Response error:', errorText);
+                    throw new Error(`HTTP ${response.status}: ${errorText}`);
+                }
+
+                const seats = await response.json();
+                console.log('Seats data:', seats);
+                console.log('Number of seats:', seats ? seats.length : 0);
+                
+                hideLoading();
+
+                if (!seats || seats.length === 0) {
+                    console.log('No seats available');
+                    grid.innerHTML = `
+                        <div class="empty-state">
+                            <div class="empty-icon">🪑</div>
+                            <p>No available seats at the moment</p>
+                            <button class="btn-secondary" onclick="loadAvailableSeats()" style="margin-top: 15px; padding: 10px 20px;">
+                                Refresh
+                            </button>
+                        </div>
+                    `;
+                    return;
+                }
+
+                console.log('Rendering', seats.length, 'seats...');
+                
+                const html = seats.map(seat => {
+                    console.log('Processing seat:', seat.seat_number);
+                    return `
+                        <div class="card seat-card" onclick='openBookingModal(${JSON.stringify(seat).replace(/'/g, "&apos;")})'>
+                            <div class="seat-header">
+                                <div class="seat-number">SEAT ${seat.seat_number}</div>
+                                ${seat.has_locker ? '<span class="locker-badge">🔐 Locker</span>' : ''}
+                            </div>
+                            <div class="slot-list">
+                                ${seat.available_slots.map(slot => `
+                                    <div class="slot-item">
+                                        <div>
+                                            <div class="slot-name">${slot.name}</div>
+                                            <div class="slot-time">${slot.start} - ${slot.end}</div>
+                                        </div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+                
+                grid.innerHTML = html;
+                console.log('=== Seats rendered successfully ===');
+                
+            } catch (error) {
+                hideLoading();
+                console.error('=== ERROR in loadAvailableSeats ===');
+                console.error('Error type:', error.name);
+                console.error('Error message:', error.message);
+                console.error('Error stack:', error.stack);
+                
+                showToast('Failed to load seats: ' + error.message, 'error');
+                
+                // Show error in grid
+                grid.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-icon">⚠️</div>
+                        <p style="color: var(--danger); font-weight: 600;">Failed to load seats</p>
+                        <p style="font-size: 0.85rem; margin-top: 10px; color: var(--text-dim);">${error.message}</p>
+                        <button class="btn-primary" onclick="loadAvailableSeats()" style="margin-top: 15px; padding: 10px 20px;">
+                            Retry
+                        </button>
+                    </div>
+                `;
+            }
+        }
+
+        async function loadMyBookings() {
+            showLoading();
+            try {
+                const response = await fetch(`${API_BASE}/student/dashboard/${currentUser.user_id}`, {
+                    headers: {
+                        'Authorization': `Bearer ${currentUser.token}`
+                    }
+                });
+
+                const data = await response.json();
+                hideLoading();
+
+                const grid = document.getElementById('bookingsGrid');
+                
+                if (!data.my_bookings || data.my_bookings.length === 0) {
+                    grid.innerHTML = `
+                        <div class="empty-state">
+                            <div class="empty-icon">📋</div>
+                            <p>No bookings yet</p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                grid.innerHTML = data.my_bookings.map(booking => `
+                    <div class="card booking-card">
+                        <div class="booking-header">
+                            <div>
+                                <div class="seat-number">SEAT ${booking.seat_number}</div>
+                                ${booking.has_locker ? '<span class="locker-badge">🔐 Locker</span>' : ''}
+                            </div>
+                            <span class="booking-status status-${booking.status}">
+                                ${booking.status}
+                            </span>
+                        </div>
+
+                        <div class="booking-info">
+                            <div class="info-item">
+                                <div class="info-label">Slot</div>
+                                <div class="info-value">${booking.slot_details ? booking.slot_details.name : 'N/A'}</div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-label">Amount</div>
+                                <div class="info-value">₹${booking.amount}</div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-label">Expiry Date</div>
+                                <div class="info-value">${booking.expiry_date || 'Pending'}</div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-label">Status</div>
+                                <div class="info-value">${booking.status}</div>
+                            </div>
+                        </div>
+
+                        ${booking.status === 'approved' && booking.days_left !== undefined ? `
+                            <div class="days-left">
+                                <span class="days-left-number">${booking.days_left}</span>
+                                <span class="days-left-label">Days Remaining</span>
+                            </div>
+                        ` : ''}
+
+                        ${booking.seat_mates && booking.seat_mates.length > 0 ? `
+                            <div class="seatmates-section">
+                                <div class="seatmates-title">👥 Your Seatmates</div>
+                                ${booking.seat_mates.map(mate => `
+                                    <div class="seatmate-item">
+                                        <div class="seatmate-name">${mate.display_name}</div>
+                                        <div class="seatmate-slot">${mate.slot_info}</div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        ` : ''}
+
+                        ${booking.status === 'approved' && booking.days_left < 7 ? `
+                            <button class="btn-renew" onclick='openRenewModal(${JSON.stringify(booking).replace(/'/g, "&apos;")})'>
+                                RENEW SEAT
+                            </button>
+                        ` : ''}
+                    </div>
+                `).join('');
+            } catch (error) {
+                hideLoading();
+                showToast('Failed to load bookings', 'error');
+            }
+        }
+
+        function openBookingModal(seat) {
+            selectedSeat = seat;
+            const modal = document.getElementById('bookingModal');
+            
+            document.getElementById('seatModalInfo').innerHTML = `
+                <div class="card" style="margin-bottom: 20px;">
+                    <div class="seat-header">
+                        <div class="seat-number">SEAT ${seat.seat_number}</div>
+                        ${seat.has_locker ? '<span class="locker-badge">🔐 Locker</span>' : ''}
+                    </div>
+                </div>
+            `;
+
+            const slotSelect = document.getElementById('slotSelect');
+            slotSelect.innerHTML = '<option value="">Choose slot...</option>' + 
+                seat.available_slots.map(slot => 
+                    `<option value="${slot.slot_type}">${slot.name} (${slot.start} - ${slot.end})</option>`
+                ).join('');
+
+            document.getElementById('lockerSelect').value = seat.has_locker ? 'true' : 'false';
+            document.getElementById('priceDisplay').classList.add('hidden');
+            document.getElementById('imagePreview').classList.add('hidden');
+            document.getElementById('paymentScreenshot').value = '';
+            document.getElementById('confirmBookingBtn').disabled = true;
+
+            modal.classList.add('active');
+        }
+
+        async function calculatePrice() {
+            const slotType = document.getElementById('slotSelect').value;
+            const hasLocker = document.getElementById('lockerSelect').value === 'true';
+
+            if (!slotType) {
+                document.getElementById('priceDisplay').classList.add('hidden');
+                return;
+            }
+
+            try {
+                const response = await fetch(`${API_BASE}/calculate-price`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ slot_type: slotType, has_locker: hasLocker })
+                });
+
+                const data = await response.json();
+                
+                if (data.amount) {
+                    document.getElementById('priceAmount').textContent = data.amount;
+                    document.getElementById('priceDisplay').classList.remove('hidden');
+                }
+            } catch (error) {
+                showToast('Failed to calculate price', 'error');
+            }
+        }
+
+        function previewImage(input) {
+            const preview = document.getElementById('imagePreview');
+            const confirmBtn = document.getElementById('confirmBookingBtn');
+
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    preview.src = e.target.result;
+                    preview.classList.remove('hidden');
+                    confirmBtn.disabled = false;
+                };
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+
+        async function confirmBooking() {
+            const slotType = document.getElementById('slotSelect').value;
+            const hasLocker = document.getElementById('lockerSelect').value === 'true';
+            const screenshotInput = document.getElementById('paymentScreenshot');
+
+            if (!slotType || !screenshotInput.files[0]) {
+                showToast('Please select slot and upload screenshot', 'error');
+                return;
+            }
+
+            showLoading();
+
+            const reader = new FileReader();
+            reader.onloadend = async () => {
+                try {
+                    const response = await fetch(`${API_BASE}/student/book-slot`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Authorization': `Bearer ${currentUser.token}`
+                        },
+                        body: JSON.stringify({
+                            seat_id: selectedSeat.seat_id,
+                            slot_type: slotType,
+                            has_locker: hasLocker,
+                            payment_screenshot: reader.result
+                        })
+                    });
+
+                    const data = await response.json();
+                    hideLoading();
+
+                    if (data.success) {
+                        showToast('Booking request submitted!');
+                        closeModal();
+                        switchSection('bookings');
+                    } else {
+                        showToast(data.message || 'Booking failed', 'error');
+                    }
+                } catch (error) {
+                    hideLoading();
+                    showToast('Connection error', 'error');
+                }
+            };
+            reader.readAsDataURL(screenshotInput.files[0]);
+        }
+
+        function openRenewModal(booking) {
+            selectedBooking = booking;
+            const modal = document.getElementById('renewModal');
+            
+            document.getElementById('renewModalInfo').innerHTML = `
+                <div class="card" style="margin-bottom: 20px;">
+                    <div class="booking-info">
+                        <div class="info-item">
+                            <div class="info-label">Seat</div>
+                            <div class="info-value">SEAT ${booking.seat_number}</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Slot</div>
+                            <div class="info-value">${booking.slot_details ? booking.slot_details.name : 'N/A'}</div>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('renewPriceAmount').textContent = booking.amount;
+            document.getElementById('renewImagePreview').classList.add('hidden');
+            document.getElementById('renewPaymentScreenshot').value = '';
+
+            modal.classList.add('active');
+        }
+
+        function previewRenewImage(input) {
+            const preview = document.getElementById('renewImagePreview');
+
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    preview.src = e.target.result;
+                    preview.classList.remove('hidden');
+                };
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+
+        async function confirmRenewal() {
+            const screenshotInput = document.getElementById('renewPaymentScreenshot');
+
+            if (!screenshotInput.files[0]) {
+                showToast('Please upload payment screenshot', 'error');
+                return;
+            }
+
+            showLoading();
+
+            const reader = new FileReader();
+            reader.onloadend = async () => {
+                try {
+                    const response = await fetch(`${API_BASE}/student/renew-slot/${selectedBooking.id}`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Authorization': `Bearer ${currentUser.token}`
+                        },
+                        body: JSON.stringify({
+                            payment_screenshot: reader.result
+                        })
+                    });
+
+                    const data = await response.json();
+                    hideLoading();
+
+                    if (data.success) {
+                        showToast('Renewal request submitted!');
+                        closeRenewModal();
+                        switchSection('bookings');
+                    } else {
+                        showToast(data.message || 'Renewal failed', 'error');
+                    }
+                } catch (error) {
+                    hideLoading();
+                    showToast('Connection error', 'error');
+                }
+            };
+            reader.readAsDataURL(screenshotInput.files[0]);
+        }
+
+        function closeModal() {
+            document.getElementById('bookingModal').classList.remove('active');
+        }
+
+        function closeRenewModal() {
+            document.getElementById('renewModal').classList.remove('active');
+        }
+
+        function logout() {
+            localStorage.removeItem('student_session');
+            currentUser = null;
+            document.getElementById('mainApp').classList.add('hidden');
+            document.getElementById('authScreen').classList.remove('hidden');
+            showToast('Logged out successfully');
+        }
+
+        function showToast(message, type = 'success') {
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            toast.textContent = message;
+            document.body.appendChild(toast);
+            setTimeout(() => toast.remove(), 3000);
+        }
+
+        function showLoading() {
+            document.getElementById('loadingOverlay').classList.add('active');
+        }
+
+        function hideLoading() {
+            document.getElementById('loadingOverlay').classList.remove('active');
+        }
+
+        // Check for existing session on load
+        window.onload = () => {
+            const session = localStorage.getItem('student_session');
+            if (session) {
+                currentUser = JSON.parse(session);
+                loadApp();
+            }
+        };
+    </script>
+</body>
+</html>
